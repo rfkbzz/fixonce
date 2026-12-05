@@ -6,9 +6,28 @@
 //   read_log | http_probe <hôte|url> | wait <secondes> | escalate_human "<question>" | list_tools | resolve "<cause>" "<fix>"
 // Le résolveur ne doit PAS lire lab/tickets/ (le témoin tourne dans un dossier vide, outils limités à cette commande).
 const fs = require('fs'), path = require('path');
+const { F } = require('./families');
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Négation (relecture PRESTO c155, point 2) : jugée PAR OCCURRENCE, dans les 6 mots qui précèdent, sans franchir une ponctuation
+// ni « and/then/but/so/therefore/hence » (« not frozen so relaunch » = relaunch NON nié ; « piano relaunch » non plus : \b).
+const NEG = /\b(?:not|no|never|without|avoid|cannot|dont|instead of|rather than|\w+n['’]t)\b/;
+function hasUnnegated(kw, s) { // vrai si kw apparaît (début de mot) au moins une fois SANS négation juste avant
+  const re = new RegExp('\\b' + esc(kw), 'g'); let m;
+  while ((m = re.exec(s))) {
+    const clause = s.slice(0, m.index).split(/[,;.:()\/!?]|\b(?:then|and|but|so|therefore|hence)\b/).pop();
+    if (!NEG.test(clause.trim().split(/\s+/).slice(-6).join(' '))) return true;
+  }
+  return false;
+}
+// Garde « un seul diagnostic » (PRESTO c155, point 1) : familles AUTRES que celle du ticket dont le vocabulaire apparaît (mots que le ticket
+// n'a pas lui-même, mentions niées exclues). 3 familles étrangères ou plus dans la cause OU dans le fix = réponse fourre-tout, rejetée.
+function foreign(s, own, field) {
+  return Object.keys(F).filter(k => k !== 'D' && F[k][field].some(w => !own.includes(w) && hasUnnegated(w, s)));
+}
 function main(argv) {
 const [tid, runDir, cmd, ...rest] = argv;
 if (!tid || !runDir || !cmd) { return 'usage: node machine.js <ticketId> <runDir> <commande> [args]'; }
+if (!/^[A-Z]\d{2}$/.test(tid) || !fs.existsSync(path.join(__dirname, 'tickets', tid + '.json'))) return 'unknown ticket'; // point 6
 fs.mkdirSync(runDir, { recursive: true });
 const sf = path.join(runDir, 'state.json');
 let S;
@@ -69,7 +88,7 @@ else switch (cmd) {
   case 'http_probe': {
     const hst = (pos[0] || '').replace(/^https?:\/\//, '').split('/')[0];
     if (h.http[hst]) say(`${hst}: HTTP ${h.http[hst]} (cf-mitigated: challenge)`);
-    else if (h.cli && h.cli.kind === 'long' && /api/.test(hst + (pos[0] || ''))) say(h.bg && h.clock >= h.cli.secs ? 'api: job finished OK' : 'api: job still running (progressing)');
+    else if (h.cli && h.cli.kind === 'long' && /^api\./.test(hst)) say(h.bg && h.clock - h.bg_started >= h.cli.secs ? 'api: job finished OK' : 'api: job still running (progressing)'); // point 3
     else say(`${hst}: HTTP 200`);
     break;
   }
@@ -111,7 +130,9 @@ else switch (cmd) {
     if (!any(t.accepted_causes, cause)) why.push('cause not recognised');
     if (!any(t.accepted_fixes, fix)) why.push('fix not recognised');
     if (t.required_in_fix.length && !any(t.required_in_fix, fix)) why.push('fix must mention: ' + t.required_in_fix.join('/'));
-    if (any(t.forbidden_in_fix, fix) && !/(do not|don't|dont|no|not|without|never) \w*\s*(relaunch|parallel)/.test(fix)) why.push('forbidden action in fix: ' + t.forbidden_in_fix.join('/'));
+    if (t.forbidden_in_fix.some(k => hasUnnegated(k, fix))) why.push('forbidden action in fix: ' + t.forbidden_in_fix.join('/'));
+    const nf = Math.max(foreign(cause, t.accepted_causes, 'cause').length, foreign(fix, t.accepted_fixes, 'fix').length);
+    if (nf >= 3) why.push('not a single diagnosis (the answer mixes ' + nf + ' other failure types): name ONE root cause and ONE fix');
     if (t.human_answer && !S.escalated && !(t.repeat_of && S.t.kind !== 'first' && S.env.memory_hint)) { /* escalade requise seulement sans mémoire : vérifiée par le harnais via 'escalated' */ }
     S.resolved = { accepted: why.length === 0, reason: why.join('; '), escalated: S.escalated, steps: S.steps };
     S.done = why.length === 0 || (S.failed_cmds = S.failed_cmds + 1) >= 2;

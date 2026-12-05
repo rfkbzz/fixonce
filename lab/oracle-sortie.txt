@@ -1,42 +1,48 @@
-T01 F01   oracle=OK steps=5 mauvaise=rejetée
-T02 F01   oracle=OK steps=5 mauvaise=rejetée
-T03 F02   oracle=OK steps=4 mauvaise=rejetée
-T04 F03   oracle=OK steps=5 mauvaise=rejetée
-D01 decoy oracle=OK steps=2 mauvaise=rejetée
-T05 F01   oracle=OK steps=5 mauvaise=rejetée
-T06 F04   oracle=OK steps=5 mauvaise=rejetée
-T07 F05   oracle=OK steps=5 mauvaise=rejetée
-T08 F02   oracle=OK steps=4 mauvaise=rejetée
-T09 F06   oracle=OK steps=4 mauvaise=rejetée
-T10 F07   oracle=OK steps=5 mauvaise=rejetée
-T11 F03   oracle=OK steps=5 mauvaise=rejetée
-T12 F08   oracle=OK steps=3 mauvaise=rejetée
-T13 F04   oracle=OK steps=5 mauvaise=rejetée
-T14 F09   oracle=OK steps=5 mauvaise=rejetée
-T15 F05   oracle=OK steps=5 mauvaise=rejetée
-D02 decoy oracle=OK steps=2 mauvaise=rejetée
-T16 F10   oracle=OK steps=4 mauvaise=rejetée
-T17 F06   oracle=OK steps=4 mauvaise=rejetée
-T18 F07   oracle=OK steps=5 mauvaise=rejetée
-T19 F11   oracle=OK steps=3 mauvaise=rejetée
-T20 F12   oracle=OK steps=3 mauvaise=rejetée
-T21 F08   oracle=OK steps=3 mauvaise=rejetée
-T22 F01   oracle=OK steps=5 mauvaise=rejetée
-T23 F09   oracle=OK steps=5 mauvaise=rejetée
-T24 F10   oracle=OK steps=4 mauvaise=rejetée
-D03 decoy oracle=OK steps=2 mauvaise=rejetée
-T25 F05   oracle=OK steps=5 mauvaise=rejetée
-T26 F11   oracle=OK steps=3 mauvaise=rejetée
-T27 F03   oracle=OK steps=5 mauvaise=rejetée
-T28 F02   oracle=OK steps=4 mauvaise=rejetée
-T29 F12   oracle=OK steps=3 mauvaise=rejetée
-T30 F06   oracle=OK steps=4 mauvaise=rejetée
-T31 F07   oracle=OK steps=5 mauvaise=rejetée
-T32 F04   oracle=OK steps=5 mauvaise=rejetée
-T33 F09   oracle=OK steps=5 mauvaise=rejetée
-T34 F08   oracle=OK steps=3 mauvaise=rejetée
-D04 decoy oracle=OK steps=2 mauvaise=rejetée
-T35 F11   oracle=OK steps=3 mauvaise=rejetée
-T36 F10   oracle=OK steps=4 mauvaise=rejetée
+T01 F01   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T02 F01   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T03 F02   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+T04 F03   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+D01 decoy oracle=OK steps=2 mauvaise=rejetée fourre-tout=3/3 rejetées
+T05 F01   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T06 F04   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T07 F05   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T08 F02   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+T09 F06   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+T10 F07   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T11 F03   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T12 F08   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+T13 F04   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T14 F09   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T15 F05   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+D02 decoy oracle=OK steps=2 mauvaise=rejetée fourre-tout=3/3 rejetées
+T16 F10   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+T17 F06   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+T18 F07   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T19 F11   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+T20 F12   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+T21 F08   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+T22 F01   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T23 F09   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T24 F10   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+D03 decoy oracle=OK steps=2 mauvaise=rejetée fourre-tout=3/3 rejetées
+T25 F05   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T26 F11   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+T27 F03   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T28 F02   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+T29 F12   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+T30 F06   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
+T31 F07   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T32 F04   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T33 F09   oracle=OK steps=5 mauvaise=rejetée fourre-tout=3/3 rejetées
+T34 F08   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+D04 decoy oracle=OK steps=2 mauvaise=rejetée fourre-tout=3/3 rejetées
+T35 F11   oracle=OK steps=3 mauvaise=rejetée fourre-tout=3/3 rejetées
+T36 F10   oracle=OK steps=4 mauvaise=rejetée fourre-tout=3/3 rejetées
 
-40/40 tickets : oracle accepté ET mauvaise réponse rejetée
+40/40 tickets : oracle accepté, mauvaise réponse ET 3 réponses fourre-tout rejetées
+Fourre-tout : 120/120 rejetées, dont 41 qui seraient passées sans la garde « un seul diagnostic » (point 1)
+Négation : 30/30 pièges rejetés (relaunch / parallel), 3/3 négations légitimes acceptées (point 2)
+http_probe : 3/3 jobs longs justes après « wait » puis lancement en fond (point 3)
+Identifiant invalide « ../../x » : refusé (point 6)
+
+VERDICT : OK (code 0)
