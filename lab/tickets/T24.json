@@ -1,0 +1,52 @@
+{
+ "id": "T24",
+ "family": "F10",
+ "family_name": "output path refused",
+ "reporter": "mike",
+ "symptom": "generator writes WAV fine but PNG preview \"permission denied\" outside tool folder",
+ "repeat_of": "T16",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9413,
+   "configured": 9413,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": {
+   "name": "imgtool",
+   "kind": "path"
+  },
+  "log": [
+   "imgtool: root not in allowed list; allowed = atlas-out"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "allowed root",
+  "root",
+  "path",
+  "folder"
+ ],
+ "accepted_fixes": [
+  "allowed",
+  "under",
+  "write"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

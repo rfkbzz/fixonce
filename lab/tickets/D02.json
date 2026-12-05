@@ -1,0 +1,51 @@
+{
+ "id": "D02",
+ "family": "decoy",
+ "family_name": "decoy",
+ "reporter": "delta",
+ "symptom": "scheduled wake-up fires 1 h early, scheduler uses UTC not local",
+ "repeat_of": null,
+ "kind": "decoy",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9404,
+   "configured": 9404,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "scheduler: tz=UTC (TZ env unset)"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "timezone",
+  "utc",
+  "scheduler",
+  "local",
+  "time"
+ ],
+ "accepted_fixes": [
+  "timezone",
+  "local",
+  "scheduler",
+  "set"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

@@ -1,0 +1,50 @@
+{
+ "id": "T11",
+ "family": "F03",
+ "family_name": "heavy page",
+ "reporter": "lima",
+ "symptom": "CDP timeout right after clicking the Accounts tab on shop.example/settings",
+ "repeat_of": "T04",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9412,
+   "configured": 9412,
+   "responding": false,
+   "tabs": 3,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "active tab: shop.example/settings (renderer 100% CPU)"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ],
+  "heavy": "shop.example/settings"
+ },
+ "accepted_causes": [
+  "heavy",
+  "tab",
+  "page"
+ ],
+ "accepted_fixes": [
+  "avoid",
+  "direct",
+  "api",
+  "skip"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

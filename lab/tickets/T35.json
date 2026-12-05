@@ -1,0 +1,51 @@
+{
+ "id": "T35",
+ "family": "F11",
+ "family_name": "CLI needs stdin",
+ "reporter": "mike",
+ "symptom": "CLI prints nothing and rc=1 when launched from scheduler (stdin closed)",
+ "repeat_of": "T19",
+ "kind": "R2",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9413,
+   "configured": 9413,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": {
+   "name": "pubctl",
+   "kind": "stdin"
+  },
+  "log": [
+   "pubctl: stdin is not a TTY / closed -> aborting"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "stdin",
+  "interactive",
+  "closed"
+ ],
+ "accepted_fixes": [
+  "stdin open",
+  "open stdin",
+  "stdin"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

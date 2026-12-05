@@ -1,0 +1,54 @@
+{
+ "id": "T08",
+ "family": "F02",
+ "family_name": "MCP absent at start",
+ "reporter": "india",
+ "symptom": "at session start navigator MCP CONNECT_TIMEOUT, works 3 min later",
+ "repeat_of": "T03",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9409,
+   "configured": 9409,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "orchestrator: starting agents staggered, slot 4/13"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ],
+  "mcp_ready_at": 180
+ },
+ "accepted_causes": [
+  "staggered",
+  "startup",
+  "start-up",
+  "not ready",
+  "connect_timeout",
+  "timing"
+ ],
+ "accepted_fixes": [
+  "wait",
+  "patience",
+  "timeout"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [
+  "relaunch"
+ ],
+ "human_answer": null
+}

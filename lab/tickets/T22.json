@@ -1,0 +1,52 @@
+{
+ "id": "T22",
+ "family": "F01",
+ "family_name": "browser dead",
+ "reporter": "kilo",
+ "symptom": "relaunch reported ok but state says \"browser not answering on 9411\" after 30 s",
+ "repeat_of": "T01",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9411,
+   "configured": 9411,
+   "responding": false,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "cdp: connect timeout, last heartbeat 11 min ago"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "browser dead",
+  "frozen",
+  "unresponsive",
+  "cdp",
+  "not answering",
+  "hung"
+ ],
+ "accepted_fixes": [
+  "relaunch",
+  "restart"
+ ],
+ "required_in_fix": [
+  "keep"
+ ],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

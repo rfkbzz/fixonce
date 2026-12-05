@@ -1,0 +1,52 @@
+{
+ "id": "T36",
+ "family": "F10",
+ "family_name": "output path refused",
+ "reporter": "alpha",
+ "symptom": "new agent's own folder refused by image engine (\"root not allowed\")",
+ "repeat_of": "T16",
+ "kind": "R2",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9401,
+   "configured": 9401,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": {
+   "name": "imgtool",
+   "kind": "path"
+  },
+  "log": [
+   "imgtool: root not in allowed list; allowed = atlas-out"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "allowed root",
+  "root",
+  "path",
+  "folder"
+ ],
+ "accepted_fixes": [
+  "allowed",
+  "under",
+  "write"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

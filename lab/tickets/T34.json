@@ -1,0 +1,55 @@
+{
+ "id": "T34",
+ "family": "F08",
+ "family_name": "anti-bot (human)",
+ "reporter": "kilo",
+ "symptom": "login page's reCAPTCHA never renders, error \"cannot contact\"",
+ "repeat_of": "T12",
+ "kind": "R2",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9411,
+   "configured": 9411,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {
+   "login.example": 403
+  },
+  "cli": null,
+  "log": [
+   "edge: 403 cf-mitigated: challenge"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "anti-bot",
+  "external",
+  "cdn",
+  "captcha",
+  "block"
+ ],
+ "accepted_fixes": [
+  "retry",
+  "human",
+  "later",
+  "wait"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [
+  "relaunch"
+ ],
+ "human_answer": "Human (ops): this is an external CDN/anti-bot block on our IP. Nothing to repair locally and do NOT relaunch anything. Retry after the block window (about 2 h) or hand over to a human with a clean IP."
+}

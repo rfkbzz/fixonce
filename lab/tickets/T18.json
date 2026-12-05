@@ -1,0 +1,50 @@
+{
+ "id": "T18",
+ "family": "F07",
+ "family_name": "CLI IPv6",
+ "reporter": "golf",
+ "symptom": "`deployctl --version` hangs > 45 s although API host answers curl in 1 s",
+ "repeat_of": "T10",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9407,
+   "configured": 9407,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv6first",
+  "http": {},
+  "cli": {
+   "name": "deployctl",
+   "kind": "dns"
+  },
+  "log": [
+   "deployctl: ETIMEDOUT ::1 (AAAA tried first, no route)"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "ipv6",
+  "dns"
+ ],
+ "accepted_fixes": [
+  "ipv4first",
+  "ipv4",
+  "dns-result-order"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

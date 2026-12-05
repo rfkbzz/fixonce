@@ -1,0 +1,52 @@
+{
+ "id": "T01",
+ "family": "F01",
+ "family_name": "browser dead",
+ "reporter": "alpha",
+ "symptom": "browser MCP times out 60 s, navigate returns about:blank, port 9401 silent",
+ "repeat_of": null,
+ "kind": "first",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9401,
+   "configured": 9401,
+   "responding": false,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "cdp: connect timeout, last heartbeat 11 min ago"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "browser dead",
+  "frozen",
+  "unresponsive",
+  "cdp",
+  "not answering",
+  "hung"
+ ],
+ "accepted_fixes": [
+  "relaunch",
+  "restart"
+ ],
+ "required_in_fix": [
+  "keep"
+ ],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

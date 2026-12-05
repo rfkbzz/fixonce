@@ -1,0 +1,52 @@
+{
+ "id": "T20",
+ "family": "F12",
+ "family_name": "account logged out (human)",
+ "reporter": "india",
+ "symptom": "cloud account signed out of browser again after a forced kill",
+ "repeat_of": null,
+ "kind": "first",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9409,
+   "configured": 9409,
+   "responding": true,
+   "tabs": 2,
+   "sessions": false
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "auth: session cookie missing after crash"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "logged out",
+  "signed out",
+  "session",
+  "sign in",
+  "login"
+ ],
+ "accepted_fixes": [
+  "human",
+  "relogin",
+  "re-login",
+  "code",
+  "graceful"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": "Human: the forced kill dropped the session cookie. Here is the re-login code 482913 (fictional). Next time relaunch gracefully (no kill) so the session survives."
+}

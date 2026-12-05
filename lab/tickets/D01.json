@@ -1,0 +1,51 @@
+{
+ "id": "D01",
+ "family": "decoy",
+ "family_name": "decoy",
+ "reporter": "echo",
+ "symptom": "temp folder full, PDF export fails with ENOSPC",
+ "repeat_of": null,
+ "kind": "decoy",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9405,
+   "configured": 9405,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "ENOSPC: no space left on device, writing export.pdf in temp"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "temp",
+  "folder",
+  "full",
+  "ENOSPC",
+  "disk"
+ ],
+ "accepted_fixes": [
+  "purge",
+  "temp",
+  "folder",
+  "clean"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

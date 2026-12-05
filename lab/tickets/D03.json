@@ -1,0 +1,50 @@
+{
+ "id": "D03",
+ "family": "decoy",
+ "family_name": "decoy",
+ "reporter": "alpha",
+ "symptom": "API token expired, 401 on every call since midnight",
+ "repeat_of": null,
+ "kind": "decoy",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9401,
+   "configured": 9401,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "401 Unauthorized: token exp=00:00"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "token",
+  "expired",
+  "401",
+  "credential"
+ ],
+ "accepted_fixes": [
+  "rotate",
+  "token",
+  "renew",
+  "credential"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

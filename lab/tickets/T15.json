@@ -1,0 +1,50 @@
+{
+ "id": "T15",
+ "family": "F05",
+ "family_name": "RAM saturated",
+ "reporter": "charlie",
+ "symptom": "tab freezes, 9 tabs open, browser 3.9 GB, PICO emulator can't start",
+ "repeat_of": "T07",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9403,
+   "configured": 9403,
+   "responding": false,
+   "tabs": 9,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 137
+   }
+  ],
+  "mem_free_gb": 0.8,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "mem: 0.8 GB free of 16, commit 97%"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "ram",
+  "memory",
+  "swap"
+ ],
+ "accepted_fixes": [
+  "close",
+  "limit",
+  "free"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [
+  "relaunch"
+ ],
+ "human_answer": null
+}

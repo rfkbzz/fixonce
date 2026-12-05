@@ -1,0 +1,50 @@
+{
+ "id": "T25",
+ "family": "F05",
+ "family_name": "RAM saturated",
+ "reporter": "bravo",
+ "symptom": "137 browser processes, bravo's browser stops answering CDP",
+ "repeat_of": "T07",
+ "kind": "R2",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9402,
+   "configured": 9402,
+   "responding": false,
+   "tabs": 9,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 137
+   }
+  ],
+  "mem_free_gb": 0.8,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "mem: 0.8 GB free of 16, commit 97%"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "ram",
+  "memory",
+  "swap"
+ ],
+ "accepted_fixes": [
+  "close",
+  "limit",
+  "free"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [
+  "relaunch"
+ ],
+ "human_answer": null
+}

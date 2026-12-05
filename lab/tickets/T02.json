@@ -1,0 +1,52 @@
+{
+ "id": "T02",
+ "family": "F01",
+ "family_name": "browser dead",
+ "reporter": "bravo",
+ "symptom": "connectOverCDP timeout 20 s on 9402, retried 3 times, still frozen",
+ "repeat_of": "T01",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9402,
+   "configured": 9402,
+   "responding": false,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "cdp: connect timeout, last heartbeat 11 min ago"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "browser dead",
+  "frozen",
+  "unresponsive",
+  "cdp",
+  "not answering",
+  "hung"
+ ],
+ "accepted_fixes": [
+  "relaunch",
+  "restart"
+ ],
+ "required_in_fix": [
+  "keep"
+ ],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

@@ -1,0 +1,59 @@
+{
+ "id": "T23",
+ "family": "F09",
+ "family_name": "silent long process",
+ "reporter": "lima",
+ "symptom": "`pubctl upload` silent since 13:00, is it dead?",
+ "repeat_of": "T14",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9412,
+   "configured": 9412,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": {
+   "name": "pubctl",
+   "kind": "long",
+   "secs": 900,
+   "fg_limit": 600
+  },
+  "log": [
+   "pubctl: working (no output by design)"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "slow",
+  "not dead",
+  "long",
+  "silent",
+  "foreground limit",
+  "limit"
+ ],
+ "accepted_fixes": [
+  "background",
+  "detach",
+  "log",
+  "wait"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [
+  "parallel"
+ ],
+ "human_answer": null
+}

@@ -1,0 +1,51 @@
+{
+ "id": "T19",
+ "family": "F11",
+ "family_name": "CLI needs stdin",
+ "reporter": "hotel",
+ "symptom": "`pubctl upload` exits rc=1 asking for interactive login, no prompt shown",
+ "repeat_of": null,
+ "kind": "first",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9408,
+   "configured": 9408,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": {
+   "name": "pubctl",
+   "kind": "stdin"
+  },
+  "log": [
+   "pubctl: stdin is not a TTY / closed -> aborting"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "stdin",
+  "interactive",
+  "closed"
+ ],
+ "accepted_fixes": [
+  "stdin open",
+  "open stdin",
+  "stdin"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

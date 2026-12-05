@@ -1,0 +1,49 @@
+{
+ "id": "T13",
+ "family": "F04",
+ "family_name": "wrong port",
+ "reporter": "alpha",
+ "symptom": "automation script can't connect, says port 9403 unreachable; alpha runs on 9401",
+ "repeat_of": "T06",
+ "kind": "R1",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9401,
+   "configured": 9403,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "config: cdp_port=9403"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "port",
+  "config"
+ ],
+ "accepted_fixes": [
+  "own port",
+  "set port",
+  "config",
+  "correct port",
+  "fix port"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}

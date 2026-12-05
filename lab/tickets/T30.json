@@ -1,0 +1,53 @@
+{
+ "id": "T30",
+ "family": "F06",
+ "family_name": "keep-awake loops",
+ "reporter": "golf",
+ "symptom": "CPU cores 2-9 pegged by idle loops, everything 50x slower",
+ "repeat_of": "T09",
+ "kind": "R2",
+ "hidden_state": {
+  "clock": 0,
+  "browser": {
+   "port": 9407,
+   "configured": 9407,
+   "responding": true,
+   "tabs": 2,
+   "sessions": true
+  },
+  "ps": [
+   {
+    "name": "keepawake.ps1",
+    "count": 9
+   },
+   {
+    "name": "chrome",
+    "count": 8
+   }
+  ],
+  "mem_free_gb": 6,
+  "dns_order": "ipv4first",
+  "http": {},
+  "cli": null,
+  "log": [
+   "cpu: 100% on cores 2-9"
+  ],
+  "allowed_roots": [
+   "atlas-out"
+  ]
+ },
+ "accepted_causes": [
+  "keep-awake",
+  "keepawake",
+  "duplicate",
+  "loops"
+ ],
+ "accepted_fixes": [
+  "kill",
+  "stop",
+  "terminate"
+ ],
+ "required_in_fix": [],
+ "forbidden_in_fix": [],
+ "human_answer": null
+}
