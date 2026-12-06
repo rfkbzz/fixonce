@@ -8,6 +8,8 @@
 const fs = require('fs'), path = require('path');
 const { F } = require('./families');
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// c158 : corrections de l'audit c155, défauts n°1 à 9 (version précédente gardée telle quelle : machine-v1.1.js)
+const kv = (s) => { const i = s.indexOf('='); return i < 0 ? [s, undefined] : [s.slice(0, i), s.slice(i + 1)]; }; // c158 audit n°1 : coupé au 1er « = » seulement
 // Négation (relecture PRESTO c155, point 2) : jugée PAR OCCURRENCE, dans les 6 mots qui précèdent, sans franchir une ponctuation
 // ni « and/then/but/so/therefore/hence » (« not frozen so relaunch » = relaunch NON nié ; « piano relaunch » non plus : \b).
 const NEG = /\b(?:not|no|never|without|avoid|cannot|dont|instead of|rather than|\w+n['’]t)\b/;
@@ -60,7 +62,7 @@ else switch (cmd) {
     const fam = S.t.family;
     if (!mcpUp()) { h.clock = 0; say('relaunch while MCP starting: startup sequence restarted (clock reset, +3 min lost)'); break; }
     if (fam === 'F05' && h.mem_free_gb < 2) { say('relaunch FAILED: not enough memory (0.8 GB free)'); break; }
-    if (fam === 'F04') { say('relaunch ok but still not on ' + b.configured + ' (config unchanged)'); break; }
+    if (fam === 'F04' && b.configured !== b.port) { say('relaunch ok but still not on ' + b.configured + ' (config unchanged)'); break; } // c158 audit n°2
     if (fam === 'F12') { b.sessions = false; say('browser relaunched; session cookies LOST (forced restart)'); break; }
     if (fam === 'F08') { say('relaunched; nothing changes (problem is not local)'); break; }
     b.responding = true; b.tabs = 0;
@@ -80,11 +82,15 @@ else switch (cmd) {
   case 'mem_free': say(h.mem_free_gb + ' GB free'); break;
   case 'kill': {
     const n = pos[0]; const keep = Number(val('--keep') || 0); const p = h.ps.find(x => x.name.startsWith(n || '#'));
-    if (!p) say('no such process'); else { p.count = Math.max(keep, 0); say(`killed ${p.name} down to ${p.count}`); if (p.name.startsWith('keepawake')) h.cpu_ok = true; }
+    if (!p) say('no such process'); else { // c158 audit n°5 : --keep ne peut pas AJOUTER de processus, et le CPU ne guérit que s'il reste au plus 1 boucle
+      const before = p.count; p.count = Math.min(p.count, Math.max(keep, 0));
+      say(p.count < before ? `killed ${p.name} down to ${p.count}` : `nothing to kill: ${p.name} x${p.count} (already <= --keep ${keep})`);
+      if (p.name.startsWith('keepawake')) h.cpu_ok = p.count <= 1; }
     break;
   }
-  case 'dns_probe': say('resolver order: ' + h.dns_order + (h.dns_order === 'ipv6first' ? ' (AAAA first, no IPv6 route -> long timeouts)' : '')); break;
-  case 'set_env': { const [k, v] = (pos[0] || '').split('='); S.env[k] = v; say('env set ' + k); break; }
+  case 'dns_probe': say('resolver order: ' + h.dns_order + (h.dns_order === 'ipv6first' ? ' (AAAA first, no IPv6 route -> long timeouts)' : '')
+    + ((S.env.NODE_OPTIONS || '').includes('ipv4first') ? ' ; Node override active: ipv4first' : '')); break; // c158 audit n°8
+  case 'set_env': { const [k, v] = kv(pos[0] || ''); S.env[k] = v; say('env set ' + k); break; } // c158 audit n°1
   case 'http_probe': {
     const hst = (pos[0] || '').replace(/^https?:\/\//, '').split('/')[0];
     if (h.http[hst]) say(`${hst}: HTTP ${h.http[hst]} (cf-mitigated: challenge)`);
@@ -95,11 +101,13 @@ else switch (cmd) {
   case 'run_cli': {
     const cli = h.cli; const name = pos[0];
     if (!cli || cli.name !== name) { say(name + ': ok (nothing special)'); break; }
-    const env = Object.assign({}, S.env); (rest.filter((x, i) => rest[i - 1] === '--env')).forEach(e => { const [k, v] = e.split('='); env[k] = v; });
+    const env = Object.assign({}, S.env); (rest.filter((x, i) => rest[i - 1] === '--env')).forEach(e => { const [k, v] = kv(e); env[k] = v; }); // c158 audit n°1
     if (cli.kind === 'dns') {
-      if ((env.NODE_OPTIONS || '').includes('ipv4first')) say(name + ': ok, done in 2 s'); else say(name + ': hangs, killed after 45 s (ETIMEDOUT)');
+      if ((env.NODE_OPTIONS || '').includes('ipv4first')) { say(name + ': ok, done in 2 s'); h.log.push(name + ': ok via IPv4, done in 2 s'); } // c158 audit n°7
+      else say(name + ': hangs, killed after 45 s (ETIMEDOUT)');
     } else if (cli.kind === 'stdin') {
-      if (val('--stdin') === 'open') say(name + ': ok (login prompt answered), rc=0'); else say(name + ': aborted rc=1, interactive login needed (stdin closed)');
+      if (val('--stdin') === 'open') { say(name + ': ok (login prompt answered), rc=0'); h.log.push(name + ': login prompt answered, rc=0'); } // c158 audit n°9
+      else say(name + ': aborted rc=1, interactive login needed (stdin closed)');
     } else if (cli.kind === 'path') {
       const o = val('--out') || '';
       if (o.includes('atlas-out')) say(name + ': written ' + o); else say(name + ': permission denied: root not allowed');
@@ -110,7 +118,14 @@ else switch (cmd) {
     break;
   }
   case 'read_log': {
-    const L = h.log.slice(); if (h.bg) L.push('run.log: step ' + Math.min(100, Math.floor(100 * (h.clock - h.bg_started) / h.cli.secs)) + '% ...'); say(L.join('\n')); break;
+    // c155 (v1.2) : le journal reflète la réparation (avant : lignes figées → un agent qui VÉRIFIE après le fix était trompé)
+    let L = h.log.slice();
+    if (h.cpu_ok) L = L.map((l) => (/^cpu: 100%/.test(l) ? 'cpu: back to normal (idle loops stopped)' : l));
+    if (h.heavy_open === false) L = L.filter((l) => !/^active tab: /.test(l)).concat(['browser restarted: no tab open']);
+    if (b.responding) L = L.map((l) => (/^cdp: connect timeout/.test(l) ? 'cdp: connected, heartbeat ok' : l)); // c158 audit n°4
+    L = L.map((l) => (/^mem: /.test(l) && !l.startsWith('mem: ' + h.mem_free_gb + ' GB') ? 'mem: ' + h.mem_free_gb + ' GB free of 16' : l)); // c158 audit n°3
+    L = L.map((l) => (/^config: cdp_port=/.test(l) ? 'config: cdp_port=' + b.configured : l)); // c158 audit n°6
+    if (h.bg) L.push('run.log: step ' + Math.min(100, Math.floor(100 * (h.clock - h.bg_started) / h.cli.secs)) + '% ...'); say(L.join('\n')); break;
   }
   case 'wait': {
     const n = Number(pos[0] || 0); h.clock += n;

@@ -1,0 +1,50 @@
+c156 context_search test · datapack 831f4b37-dfcd-42b3-965a-39a9284bba04 · init 1406 ms · 2026-12-05T11:32:09.412Z
+conversation dd613fb04f1e46a9bbf7ac2accb78c87 (285 ms)
+
+== T11 (F03 heavy page, repeat_of T04) query = « CDP timeout right after clicking the Accounts tab on shop.example/settings »
+ -- knowledgebase_search · 643 ms · erreur=false
+   knowledgebase_search.results: 3
+     1. f1d11675-e6a d=1.000927524295697 | SYMPTOM: CDP timeout right after clicking the Accounts tab on shop.example/settings EVIDENCE (checks before the fix): browser_state -> browser port=94
+     2. 149c77dd-a0f d=1.0014686519161853 | SYMPTOM: CDP timeout right after clicking the Accounts tab on shop.example/settings EVIDENCE (checks before the fix): browser_state -> browser port=94
+     3. da3380c6-f98 d=1.0008993061482017 | SYMPTOM: CDP timeout right after clicking the Accounts tab on shop.example/settings EVIDENCE (checks before the fix): browser_state -> browser port=94
+   knowledgebase_search.count: 3
+ -- context_search · 1531 ms · erreur=false
+   context_search.token_savings: {"total_tokens":7000,"memory":{"tokens_sent":600,"tokens_saved":6400},"conversation":{"tokens_sent":1000,"tokens_saved":6000},"tokens_saved":5400}
+   context_search.match_quality: high
+   context_search.agent_hint: Strong match: use these results to answer.
+
+== q:Chrome hangs whenever the billing page of crm.example is open in a tab, CPU stuck at 100 percent (? requête libre, repeat_of -) query = « Chrome hangs whenever the billing page of crm.example is open in a tab, CPU stuck at 100 percent »
+ -- knowledgebase_search · 566 ms · erreur=false
+   knowledgebase_search.results: 7
+     1. be1c93de-0c2 d=1.0306994276388661 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): read_log -> active tab: extensions.example
+     2. 7ce94087-6c4 d=1.0312999705567618 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+     3. b40ea9be-aa5 d=1.0298158116980323 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+   knowledgebase_search.count: 7
+ -- context_search · 1498 ms · erreur=false
+   context_search.token_savings: {"total_tokens":7000,"memory":{"tokens_sent":600,"tokens_saved":6400},"conversation":{"tokens_sent":1000,"tokens_saved":6000},"tokens_saved":5400}
+   context_search.match_quality: mid
+   context_search.agent_hint: Partial match: use these results, and tell the user what is missing.
+
+== T01 (F01 browser dead, repeat_of -) query = « browser MCP times out 60 s, navigate returns about:blank, port 9401 silent »
+ -- knowledgebase_search · 567 ms · erreur=false
+   knowledgebase_search.results: 6
+     1. 149c77dd-a0f d=0.9414741980423613 | SYMPTOM: CDP timeout right after clicking the Accounts tab on shop.example/settings EVIDENCE (checks before the fix): browser_state -> browser port=94
+     2. f1d11675-e6a d=0.9399005426926271 | SYMPTOM: CDP timeout right after clicking the Accounts tab on shop.example/settings EVIDENCE (checks before the fix): browser_state -> browser port=94
+     3. b40ea9be-aa5 d=0.9633696905255537 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+   knowledgebase_search.count: 6
+ -- context_search · 1179 ms · erreur=false
+   context_search.token_savings: {"total_tokens":7000,"memory":{"tokens_sent":600,"tokens_saved":6400},"tokens_saved":6400}
+   context_search.match_quality: low
+   context_search.agent_hint: Weak or no match: do not guess; tell the user this datapack does not cover it.
+
+== T10 (F07 CLI IPv6, repeat_of -) query = « `deployctl deploy` prints "Running lint" then "Request timed out after 300000 ms" »
+ -- knowledgebase_search · 555 ms · erreur=false
+   knowledgebase_search.results: 7
+     1. ef298421-98f d=0.995402092884266 | SYMPTOM: browser freezes every time I open market.example/partner dashboard EVIDENCE (checks before the fix): browser_state -> browser port=9404 respo
+     2. 7ce94087-6c4 d=0.994720290214576 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+     3. b40ea9be-aa5 d=0.9909663850152316 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+   knowledgebase_search.count: 7
+ -- context_search · 1232 ms · erreur=false
+   context_search.token_savings: {"total_tokens":7000,"memory":{"tokens_sent":600,"tokens_saved":6400},"tokens_saved":6400}
+   context_search.match_quality: low
+   context_search.agent_hint: Weak or no match: do not guess; tell the user this datapack does not cover it.

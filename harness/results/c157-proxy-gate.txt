@@ -1,0 +1,24 @@
+c157 proxy v2 · datapack 831f4b37-dfcd-42b3-965a-39a9284bba04 · conversation dd613fb04f1e46a9bbf7ac2accb78c87 · 2026-12-05T12:40:38.471Z
+initialize → fleetmem 2.0.0
+tools/list → fleet_memory_search
+
+== T11 (F03 heavy page, repeat_of T04) · 3947 ms · attendu « STRONG » → OK
+   Fleet memory: STRONG match (Meko context_search, match_quality=high). An approved, verified fix for this incident is below: apply it, then run its VERIFY checks. If your own evidence contradicts it, diagnose normally.
+   
+   [1] document_id f1d11675-e6a5-486e-9377-222ea93fc4ca
+   SYMPTOM: CDP timeout right after clicking the Accounts tab on shop.example/settings
+   EVIDENCE (checks before the fix): browser_state -> browser port=9412 configured_port=9412 responding=false tabs=3 sessions_kept=true | read_log -> active tab: shop.example/settings (renderer 100% CPU)
+
+== T01 (F01 browser dead, repeat_of -) · 2666 ms · attendu « No matching » → OK
+   No matching entry in the fleet memory. (match_quality=low) Diagnose from scratch.
+
+== T10 (F07 CLI IPv6, repeat_of -) · 1253 ms · attendu « No matching » → OK
+   No matching entry in the fleet memory. (match_quality=low) Diagnose from scratch.
+
+journal du proxy (4 lignes) :
+   init 6767 ms · mq=- · tokens_saved=- · shown=-/- · ms_ctx=- ms_kb=-
+   context · mq=high · tokens_saved=5400 · shown=2/3 · ms_ctx=1757 ms_kb=1459
+   context · mq=low · tokens_saved=6400 · shown=0/6 · ms_ctx=2499 ms_kb=1049
+   context · mq=low · tokens_saved=6400 · shown=0/7 · ms_ctx=1226 ms_kb=777
+
+verdict : 3/3 conformes · 29 s

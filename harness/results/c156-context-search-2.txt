@@ -1,0 +1,38 @@
+c156 context_search test · datapack 831f4b37-dfcd-42b3-965a-39a9284bba04 · init 1220 ms · 2026-12-05T11:37:17.311Z
+conversation 8818511b656941ab96e9a1ac4e9f6615 (442 ms)
+
+== T27 (F03 heavy page, repeat_of T04) query = « browser freezes only when the extensions dashboard tab is active »
+ -- knowledgebase_search · 572 ms · erreur=false
+   knowledgebase_search.results: 4
+     1. 7ce94087-6c4 d=1.0456594585168189 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+     2. b40ea9be-aa5 d=1.0458873052829674 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+     3. be1c93de-0c2 d=1.0459703129198754 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): read_log -> active tab: extensions.example
+   knowledgebase_search.count: 4
+ -- context_search · 1606 ms · erreur=false
+   context_search.token_savings: {"total_tokens":7000,"memory":{"tokens_sent":600,"tokens_saved":6400},"conversation":{"tokens_sent":1000,"tokens_saved":6000},"tokens_saved":5400}
+   context_search.match_quality: high
+   context_search.agent_hint: Strong match: use these results to answer.
+
+== T07 (F05 RAM saturated, repeat_of -) query = « browser freezes while loading pin creation tool, 0.8 GB free »
+ -- knowledgebase_search · 553 ms · erreur=false
+   knowledgebase_search.results: 4
+     1. be1c93de-0c2 d=0.9836976173903922 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): read_log -> active tab: extensions.example
+     2. 7ce94087-6c4 d=0.9871088752069955 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+     3. ef298421-98f d=0.9758407735447577 | SYMPTOM: browser freezes every time I open market.example/partner dashboard EVIDENCE (checks before the fix): browser_state -> browser port=9404 respo
+   knowledgebase_search.count: 4
+ -- context_search · 1576 ms · erreur=false
+   context_search.token_savings: {"total_tokens":7000,"memory":{"tokens_sent":600,"tokens_saved":6400},"tokens_saved":6400}
+   context_search.match_quality: low
+   context_search.agent_hint: Weak or no match: do not guess; tell the user this datapack does not cover it.
+
+== T15 (F05 RAM saturated, repeat_of T07) query = « tab freezes, 9 tabs open, browser 3.9 GB, PICO emulator can't start »
+ -- knowledgebase_search · 1028 ms · erreur=false
+   knowledgebase_search.results: 4
+     1. ef298421-98f d=0.9727996318054106 | SYMPTOM: browser freezes every time I open market.example/partner dashboard EVIDENCE (checks before the fix): browser_state -> browser port=9404 respo
+     2. be1c93de-0c2 d=0.9971215064950469 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): read_log -> active tab: extensions.example
+     3. 7ce94087-6c4 d=0.9942372846985682 | SYMPTOM: browser freezes only when the extensions dashboard tab is active EVIDENCE (checks before the fix): browser_state -> browser port=9404 configu
+   knowledgebase_search.count: 4
+ -- context_search · 1393 ms · erreur=false
+   context_search.token_savings: {"total_tokens":7000,"memory":{"tokens_sent":600,"tokens_saved":6400},"tokens_saved":6400}
+   context_search.match_quality: mid
+   context_search.agent_hint: Partial match: use these results, and tell the user what is missing.

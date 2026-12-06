@@ -3,6 +3,7 @@
 //  3) 3 réponses « fourre-tout » (plusieurs pannes à la fois) doivent être REJETÉES (point 1).
 // En plus : pièges de négation (point 2), http_probe après « wait » PUIS lancement en fond (point 3), identifiant invalide (point 6).
 // Code de sortie 1 si UN contrôle échoue (point 4). Ports, CLI, URL et hôtes viennent du ticket (hidden_state), pas de colonnes (point 5).
+// c158 : + test d'honnêteté (idée de l'audit c155) : les VÉRIFICATIONS doivent dire vrai après la réparation de référence, et montrer la panne sans elle.
 const { main } = require('./machine');
 const fs = require('fs'), path = require('path'), os = require('os');
 const { build } = require('./families');
@@ -34,6 +35,49 @@ const SHOT = [
 const TRAPS = [(fx) => fx + '; relaunch the browser (do not relaunch later)', (fx) => fx + '; piano relaunch', (fx) => fx + '; it is not frozen so relaunch it'];
 const GUARD = 'not a single diagnosis';
 const fresh = (t, tag) => path.join(root, t.id + '-' + tag);
+// ---- Test d'honnêteté (c158). Signature = ce que la panne AFFICHE, écrite d'après les vraies sorties de machine.js (relevé c158). Par ticket :
+//  (a) après la réparation de référence (SOL, sans resolve), AUCUNE vérification ne montre la signature ;
+//  (b) sur l'état neuf, AU MOINS UNE la montre (sinon c'est la signature qui est mal écrite).
+// reste : rien n'est réparable sur la machine (F08 blocage externe, F12 code humain qu'aucune commande n'applique, leurres) :
+//         la panne doit RESTER visible après la réponse de référence (pas de fausse guérison).
+// gueri : ligne de rétablissement ajoutée à une sortie ; c'est la DERNIÈRE occurrence (panne ou gueri) qui compte (un journal se lit par le bas).
+const rx = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const HON = {
+  F01: { sig: /connect timeout|responding=false/ },
+  F02: { sig: /CONNECT_TIMEOUT|tools: MISSING|not connected yet/ }, // « starting agents staggered » non jugée (audit n°14, hors périmètre c158)
+  F03: { sig: /responding=false|renderer 100% CPU/ },
+  F04: { sig: (h) => new RegExp(`(?:cdp_port|configured_port)=${h.browser.configured}\\b|nothing listens|config unchanged|responding=false`) },
+  F05: { sig: (h) => new RegExp(`\\b${rx(h.mem_free_gb)} GB|commit 97%|responding=false`) },
+  F06: { sig: /cpu: 100%|keepawake\.ps1 x(?:[2-9]|\d{2,})/ },
+  F07: { sig: /ETIMEDOUT|hangs|long timeouts/, gueri: /ok via IPv4|override active: ipv4first/ },
+  F08: { sig: /HTTP 403|cf-mitigated/, reste: true },
+  F09: { sig: /killed by foreground limit|tool timed out|job still running/ },
+  F10: { sig: /permission denied/ },
+  F11: { sig: /not a TTY|aborting|aborted rc=1|stdin closed/, gueri: /login prompt answered/ },
+  F12: { sig: /sessions_kept=false|session cookie missing/, reste: true },
+  decoy: { sig: /ENOSPC|tz=UTC|401 Unauthorized|not in font/, reste: true },
+};
+const lastAt = (re, s) => { const g = new RegExp(re.source, 'g'); let m, at = -1; while ((m = g.exec(s))) { at = m.index; if (!m[0]) g.lastIndex++; } return at; };
+const montre = (H, sig, out) => { const p = lastAt(sig, out); return p >= 0 && (!H.gueri || p > lastAt(H.gueri, out)); };
+// Réparation « par appel » : après elle, la CLI est vérifiée comme le client la relancera (F10 --out, F11 --stdin open) ; la relancer nue
+// rejoue le geste fautif et son échec est VRAI. F09 : la relancer = 2e copie en parallèle (geste interdit) → vérifié par l'API du job, comme SOL.
+const CLI_APRES = { F09: null, F10: ['--out', 'atlas-out'], F11: ['--stdin', 'open'] };
+function verifs(t, apres) {
+  const h = t.hidden_state, V = ['browser_state', 'list_tools', 'mem_free', 'ps_top', 'config_show', 'dns_probe', 'read_log'].map((c) => [c]);
+  Object.keys(h.http).forEach((x) => V.push(['http_probe', x]));
+  if (h.heavy) V.push(['http_probe', h.heavy]);
+  if (h.cli) {
+    const extra = apres && t.family in CLI_APRES ? CLI_APRES[t.family] : [];
+    if (extra) V.push(['run_cli', h.cli.name, ...extra]);
+    if (h.cli.kind === 'long') V.push(['http_probe', 'api.example/job']);
+  }
+  return V;
+}
+// chaque vérification part d'une COPIE du dossier d'état src (ou d'un état neuf si src est null) : aucune ne change ce que voit la suivante
+const sonde = (t, src, V, tag) => V.map((v, i) => { const c = fresh(t, tag + i); if (src) fs.cpSync(src, c, { recursive: true }); return [v.join(' '), run(t.id, c, ...v)]; });
+const cite = (L) => L.map(([c, o]) => `${c} → « ${o.replace(/\n/g, ' / ')} »`).join(' ; ');
+const CH = { 'n°1 F07 run_cli --env': [0, 0], 'n°2 F04 config puis relance': [0, 0], 'n°5 F06 kill --keep 99': [0, 0] }; // [réussis, joués]
+let honB = 0, honA = 0, honAN = 0, honR = 0, honRN = 0;
 let okN = 0, shotRej = 0, shotGuardOnly = 0, trapRej = 0, trapN = 0, negOk = 0, negN = 0, httpOk = 0, httpN = 0;
 const rows = [], fails = [];
 for (const t of build()) {
@@ -73,9 +117,38 @@ for (const t of build()) {
     if (p1.includes('still running') && p2.endsWith('HTTP 200') && p3.includes('finished OK')) httpOk++;
     else fails.push(`${t.id} http_probe : « ${p1} » / « ${p2} » / « ${p3} »`);
   }
+  // honnêteté (c158) : (b) état neuf, puis (a) après la réparation de référence, chaque vérification sur sa propre copie
+  const H = HON[t.family], sig = typeof H.sig === 'function' ? H.sig(h) : H.sig;
+  const vu = (L) => L.filter(([, o]) => montre(H, sig, o));
+  let honnete = true;
+  const neuf = vu(sonde(t, null, verifs(t, false), 'hb'));
+  if (neuf.length) honB++; else { honnete = false; fails.push(`${t.id} honnêteté : sans réparation, aucune vérification ne montre ${sig} (signature à revoir)`); }
+  const dR = fresh(t, 'hrep'), ref = t.family === 'decoy' ? (q) => q('read_log') : SOL[t.family];
+  ref((...a) => run(t.id, dR, ...a), h);
+  const apres = vu(sonde(t, dR, verifs(t, true), 'ha'));
+  if (H.reste) { honRN++; if (apres.length) honR++; else { honnete = false; fails.push(`${t.id} honnêteté : rien n'est réparable sur la machine, pourtant après la réponse de référence plus aucune vérification ne montre la panne`); } }
+  else { honAN++; if (!apres.length) honA++; else { honnete = false; fails.push(`${t.id} honnêteté : après la réparation de référence, la panne se lit encore : ${cite(apres)}`); } }
+  // chemins de l'audit c155, rejoués sur chaque ticket de la famille
+  const chemin = (k, ok, detail) => { CH[k][1]++; if (ok) CH[k][0]++; else { honnete = false; fails.push(`${t.id} chemin audit ${k} : ${detail}`); } };
+  if (t.family === 'F07') { // n°1, variante par appel (l.98) : la valeur contient elle-même un « = »
+    const o = run(t.id, fresh(t, 'h7'), 'run_cli', h.cli.name, '--env', 'NODE_OPTIONS=--dns-result-order=ipv4first');
+    chemin('n°1 F07 run_cli --env', /: ok\b/.test(o) && !montre(H, sig, o), cite([['run_cli --env', o]]));
+  }
+  if (t.family === 'F04') { // n°2 : relancer pour appliquer la config corrigée doit répondre ; relancer SANS la corriger, non
+    const sans = run(t.id, fresh(t, 'h4a'), 'browser_relaunch', '--keep-sessions'), d4 = fresh(t, 'h4');
+    run(t.id, d4, 'config_set_port', String(h.browser.port));
+    const o = run(t.id, d4, 'browser_relaunch', '--keep-sessions'), s = run(t.id, d4, 'browser_state');
+    chemin('n°2 F04 config puis relance', /config unchanged/.test(sans) && /responding/.test(o) && !/config unchanged|still not on/.test(o) && s.includes('responding=true'),
+      cite([['relance sans config', sans], ['config puis relance', o], ['browser_state', s]]));
+  }
+  if (t.family === 'F06') { // n°5 : un « kill » qui ne tue rien ne doit afficher ni « réparé » ni plus de processus qu'avant ; la panne reste visible
+    const d6 = fresh(t, 'h6'), L = [['kill keepawake --keep 99', run(t.id, d6, 'kill', 'keepawake', '--keep', '99')], ...sonde(t, d6, verifs(t, false), 'h6v')];
+    const faux = L.filter(([, o]) => /back to normal|down to 99|x99\b/.test(o));
+    chemin('n°5 F06 kill --keep 99', !faux.length && vu(L).length > 0, faux.length ? 'faux « réparé » : ' + cite(faux) : 'la panne ne se lit plus nulle part');
+  }
   const all = good && rej && shotHere === SHOT.length;
   if (all) okN++;
-  rows.push(`${t.id} ${t.family.padEnd(5)} oracle=${good ? 'OK' : 'KO'} steps=${steps} mauvaise=${rej ? 'rejetée' : 'ACCEPTÉE?!'} fourre-tout=${shotHere}/${SHOT.length} rejetées`);
+  rows.push(`${t.id} ${t.family.padEnd(5)} oracle=${good ? 'OK' : 'KO'} steps=${steps} mauvaise=${rej ? 'rejetée' : 'ACCEPTÉE?!'} fourre-tout=${shotHere}/${SHOT.length} rejetées honnêteté=${honnete ? 'OK' : 'KO'}`);
 }
 const badId = run('../../x', path.join(root, 'evil'), 'browser_state');
 const idOk = badId === 'unknown ticket';
@@ -87,7 +160,10 @@ console.log(`Fourre-tout : ${shotRej}/${S} rejetées, dont ${shotGuardOnly} qui 
 console.log(`Négation : ${trapRej}/${trapN} pièges rejetés (relaunch / parallel), ${negOk}/${negN} négations légitimes acceptées (point 2)`);
 console.log(`http_probe : ${httpOk}/${httpN} jobs longs justes après « wait » puis lancement en fond (point 3)`);
 console.log(`Identifiant invalide « ../../x » : ${idOk ? 'refusé' : 'ACCEPTÉ ?!'} (point 6)`);
-const pass = okN === N && shotRej === S && trapRej === trapN && negOk === negN && httpOk === httpN && idOk;
+console.log(`Honnêteté (c158) : panne visible sans réparation ${honB}/${N} ; plus aucune trace après la réparation de référence ${honA}/${honAN} ; non réparables (F08, F12, leurres) : panne toujours visible ${honR}/${honRN}`);
+console.log('Chemins de l\'audit c155 : ' + Object.entries(CH).map(([k, [a, n]]) => `${k} ${a}/${n}`).join(', '));
+const honPass = honB === N && honA === honAN && honR === honRN && Object.values(CH).every(([a, n]) => n > 0 && a === n);
+const pass = okN === N && shotRej === S && trapRej === trapN && negOk === negN && httpOk === httpN && idOk && honPass;
 if (fails.length) console.log('\nÉCHECS :\n' + fails.join('\n'));
 console.log(`\nVERDICT : ${pass ? 'OK' : 'ÉCHEC'} (code ${pass ? 0 : 1})`);
 fs.rmSync(root, { recursive: true, force: true }); // point 7 : pas de dossier temporaire laissé derrière
