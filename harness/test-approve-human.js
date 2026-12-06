@@ -13,24 +13,24 @@ async function essai(nourrir, opts) {
   const p = askHuman(Q, input, output, opts);
   nourrir(input);
   let t; // garde : un askHuman qui ne rend pas la main = ÉCHEC, jamais un test pendu
-  const garde = new Promise((r) => { t = setTimeout(() => r('BLOQUÉ'), 3000); });
+  const garde = new Promise((r) => { t = setTimeout(() => r('BLOCKED'), 3000); });
   const reponse = await Promise.race([p, garde]);
   clearTimeout(t);
   return { reponse, question: vu.includes(Q) };
 }
 
 const exiges = [
-  ['« y »                 -> y', (i) => i.write('y\n'), 'y'],
-  ['« YES »               -> y', (i) => i.write('YES\n'), 'y'],
-  ['« n »                 -> n', (i) => i.write('n\n'), 'n'],
-  ['ligne vide            -> n', (i) => i.write('\n'), 'n'],
-  ['flux fermé sans ligne -> n', (i) => i.end(), 'n'],
+  ['"y"                   -> y', (i) => i.write('y\n'), 'y'],
+  ['"YES"                 -> y', (i) => i.write('YES\n'), 'y'],
+  ['"n"                   -> n', (i) => i.write('n\n'), 'n'],
+  ['empty line            -> n', (i) => i.write('\n'), 'n'],
+  ['input closed, no line -> n', (i) => i.end(), 'n'],
 ];
 const extras = [
-  ['aucune ligne avant le délai (non-terminal, 0,2 s au lieu de 120 s) -> n', () => {}, 'n', { timeoutMs: 200 }],
-  ['«  Yes » + Entrée Windows (\\r\\n)                      -> y', (i) => i.write('  Yes \r\n'), 'y'],
-  ['« yes please » (seuls y / yes valent oui)            -> n', (i) => i.write('yes please\n'), 'n'],
-  ['« y » puis Entrée 20 ms plus tard (2 morceaux)        -> y', (i) => { i.write('y'); setTimeout(() => i.write('\n'), 20); }, 'y'],
+  ['no line before the timeout (non-TTY, 0.2 s instead of 120 s) -> n', () => {}, 'n', { timeoutMs: 200 }],
+  ['"  Yes " + Windows Enter (\\r\\n)                              -> y', (i) => i.write('  Yes \r\n'), 'y'],
+  ['"yes please" (only y / yes count as yes)                     -> n', (i) => i.write('yes please\n'), 'n'],
+  ['"y" then Enter 20 ms later (2 chunks)                        -> y', (i) => { i.write('y'); setTimeout(() => i.write('\n'), 20); }, 'y'],
 ];
 
 (async () => {
@@ -41,7 +41,7 @@ const extras = [
       const { reponse, question } = await essai(nourrir, opts);
       const bon = reponse === attendu && question; // la question doit aussi avoir été affichée
       if (bon) ok++; else echecs++;
-      console.log(`${bon ? 'OK   ' : 'ÉCHEC'} ${nom}${bon ? '' : `   (rendu : ${reponse}, question affichée : ${question})`}`);
+      console.log(`${bon ? 'OK   ' : 'FAIL '} ${nom}${bon ? '' : `   (got: ${reponse}, question shown: ${question})`}`);
     }
     console.log(`${ok}/${liste.length} OK${suffixe}`);
   }
