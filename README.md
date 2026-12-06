@@ -3,6 +3,8 @@
 *Shared Meko memory for a fleet of autonomous agents. Built for **ContextCon** (HackerEarth × Meko),
 Challenge 02 — Never Solve It Twice.*
 
+**Demo video (4:25):** [youtube.com/watch?v=siuwJuYXvBc](https://www.youtube.com/watch?v=siuwJuYXvBc) — recorded runs, chapters in the description.
+
 **In one line:** on repeat tickets of a hard failure family, agents whose shared Meko datapack was
 seeded with one verified fix solved **6 of 6** in 5.7 steps and 22.7k tokens on average; without memory, **1 of 10** in 16.9 steps and
 51.7k tokens. A pilot (one family, one model), with the raw log and the script that recomputes every number.
@@ -235,7 +237,7 @@ If S1 or S3 fail at the pilot, the memory format changes, not the thresholds.
 - [x] Pilot on the hard family F03 (table above)
 - [ ] F03 arm B on bench v1.2 through the gated tool, 2 seeds
 - [ ] Pilot 12 tickets × 2 arms, then the campaign (160 runs), raw data and report
-- [ ] Demo video (under 5 minutes)
+- [x] Demo video, 4:25 ([youtube.com/watch?v=siuwJuYXvBc](https://www.youtube.com/watch?v=siuwJuYXvBc))
 
 ## License
 
