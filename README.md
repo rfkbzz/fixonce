@@ -8,7 +8,7 @@ seeded with one verified fix solved **6 of 6** in 5.7 steps and 22.7k tokens on 
 51.7k tokens. A pilot (one family, one model), with the raw log and the script that recomputes every number.
 
 > **Status (v1.2, 6 December 2026):** bench of 40 synthetic tickets (12 failure families × 3 + 4 decoys) on a simulated
-> machine, every agent run isolated. The Meko memory arm is built and was piloted on one hard family (F03);
+> machine, every agent run isolated. The Meko memory arm is built; its first, ungated version was piloted on one hard family (F03);
 > a human approval gate (`--approve human`) is in the harness. The pre-registered campaign (160 runs, thresholds
 > S1–S5 below) has **not** been run: the numbers here are a pilot on one family and are not scored against them.
 
@@ -26,7 +26,7 @@ wrong reuse costs more than none. After solving, an approver — the oracle on t
 saves the fix with `memory_add` + `memory_promote`; agents cannot write to memory. Each ticket is one Meko
 conversation, one message per tool call plus the approval, and the trace names the fix reused.
 
-**The proof so far** (hard family F03 "heavy page", repeat tickets, model haiku, raw log: `harness/runs.jsonl`).
+**The proof so far** (hard family F03 "heavy page", repeat tickets, model haiku, first and ungated version of the memory tool, see Known limits; raw log: `harness/runs.jsonl`).
 Without memory: 1 of 10 solved, 16.9 steps, 51.7k tokens on average. With memory seeded by the reference fix of the
 first occurrence (standing in for a human escalation): 6 of 6 solved, 5.7 steps, 22.7k tokens. Memory is not free:
 on the easy family F01, the first version of the memory arm used 2.2–2.7× the tokens of the no-memory arm (see
@@ -75,7 +75,7 @@ How to read it:
   work. The fix is in `lab/machine-v1.1.js`, so the v1.1 rows mix runs from before and after it; the evidence file
   c155 names the runs after it by seed (A seeds 4–5, B op3). Before: A 1/6, B 4/4. After: A 0/4 (16.5 steps), B 2/2
   (5.5 steps).
-- **The pilot used the first memory tool.** Every arm-B run in the table (5 December, 10:44–11:01 UTC) used the first
+- **The pilot used the first memory tool.** Every arm-B run in the table (5 December, 10:43–11:01 UTC; `runs.jsonl` stamps each run when it ends) used the first
   version of `fleet_memory_search`: `knowledgebase_search` retrieval only, without the `context_search` gate. The gate
   was added the same day, after the pilot, and checked on its own (see Known limits).
 - **Bench v1.1 vs v1.2.** v1.2 fixed nine points of a later audit: `key=value` parsing, the F04 relaunch, F07's IPv4
