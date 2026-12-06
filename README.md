@@ -21,8 +21,8 @@ export (no free text): `harness/results/fleet-tickets.csv`, written by `harness/
 families of the bench were chosen by hand from that history.
 
 **The solution.** Before solving, an agent calls `fleet_memory_search`. Behind it, Meko `context_search` decides:
-*high* match → the approved fix is shown; otherwise nothing is shown and the agent diagnoses from scratch, because a
-wrong reuse costs more than none. After solving, an approver — the oracle on the bench, a human `y/n` in the demo —
+*high* match → the approved fix is shown; *mid* → the entries are shown with a warning that they may describe a different
+incident; *low* → nothing is shown and the agent diagnoses from scratch, because a wrong reuse costs more than none. After solving, an approver — the oracle on the bench, a human `y/n` in the demo —
 saves the fix with `memory_add` + `memory_promote`; agents cannot write to memory. Each ticket is one Meko
 conversation, one message per tool call plus the approval, and the trace names the fix reused.
 
@@ -105,7 +105,7 @@ The default stays `--approve oracle`, so the measured runs do not depend on a pe
 
 | Meko function | Where FixOnce uses it | Proof (file) |
 |---|---|---|
-| `context_search` | The gate inside `fleet_memory_search` (added after the pilot runs; see Known limits): `match_quality` **high** → the approved fix is shown; **mid** → the entries are shown under "PARTIAL match … may be a DIFFERENT incident … reuse a fix only if its EVIDENCE lines match yours"; **low** → "No matching entry in the fleet memory. Diagnose from scratch." Meko's `token_savings` is logged as reported, not re-measured. | `harness/mcp-meko-proxy.js` · `harness/results/c157-proxy-gate.txt` (3/3 as expected) · `harness/results/c156-context-search.txt`, `-2.txt` (7 probe queries: *high* only for the 2 true repeats) |
+| `context_search` | The gate inside `fleet_memory_search` (added after the pilot runs; see Known limits): `match_quality` **high** → the approved fix is shown; **mid** → the entries are shown under "PARTIAL match … may be a DIFFERENT incident … reuse a fix only if its EVIDENCE lines match yours"; **low** → "No matching entry in the fleet memory. Diagnose from scratch."; if `context_search` itself fails, the closest entries are shown with a warning Meko's `token_savings` is logged as reported, not re-measured. | `harness/mcp-meko-proxy.js` · `harness/results/c157-proxy-gate.txt` (3/3 as expected) · `harness/results/c156-context-search.txt`, `-2.txt` (7 probe queries: *high* only for the 2 true repeats) |
 | `knowledgebase_search` | Retrieval of promoted learnings (`document_id` = the source conversation); top 3, cut to 800 characters, so the agent re-reads little context each turn. It always returns neighbours, even from the wrong family — which is why `context_search` gates it. | `harness/mcp-meko-proxy.js` · `harness/results/c156-context-search.txt` |
 | `memory_add` + `memory_promote` | Approver only. Bench: the oracle approves an accepted fix; demo: a human `y/n` (`--approve human`); first occurrences: `amorce-operateur.js` seeds the reference fix, standing in for a human escalation. The agent has no write tool: Meko is reached only through the proxy, and each run's log line lists the 2 tools the agent saw (`machine`, `fleet_memory_search`; all 10 counted F03 runs of arm B). | `harness/run-un.js` · `harness/ask-human.js` · `harness/amorce-operateur.js` · `harness/results/c154-mini-pilote.md` |
 | `conversation_create` + `conversation_add_message` | One Meko conversation per ticket: one message per tool call (with the agent's visible reasoning), one approval message. Decision trace: `REUSED <document_id>` or `NEW`. | `harness/run-un.js` · `harness/results/c155-famille-dure.md` |
@@ -176,10 +176,10 @@ Each measured run is isolated: a `claude -p` started in an empty temporary folde
 - **Transfer, not discovery, not triage.** The seed is the oracle's reference solution for T04, and T04 itself
   is not in the count: the 6/6 measures how well an approved fix transfers to repeats worded differently. The
   datapack held only F03 fixes, so it does not measure triage precision; the gate was checked separately on 7 probe
-  queries and 3 gate runs (no false *high*; two *mid*, both on queries this datapack cannot answer; what an agent does with a *mid* result is not measured).
+  queries and 3 gate runs (no false *high*; two *mid*: T15, from a family not in this datapack, and a free-text query of uncertain family; what an agent does with a *mid* result is not measured).
 - **Measured with the ungated tool.** The 6/6 was obtained before the `context_search` gate existed (first version of
-  `fleet_memory_search`, retrieval only). With the gate, a repeat sees its fix only on a *high* match; the F03 pilot
-  has not been re-run through the gate yet (roadmap).
+  `fleet_memory_search`, retrieval only). With the gate, a repeat sees its fix as a strong match only on *high* (on *mid* it comes
+  with a warning, on *low* not at all); the F03 pilot has not been re-run through the gate yet (roadmap).
 - **B not yet re-run on bench v1.2** (the F03 path is unchanged, see above). An earlier F07 result was invalid
   because of a bench bug (fixed in v1.2) and is not reported.
 - **Who approves.** On the bench, the automatic oracle; in the demo, a human `y/n`. Agents never write to memory.

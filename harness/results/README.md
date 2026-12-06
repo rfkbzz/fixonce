@@ -52,7 +52,7 @@ Arm B runs of the F03 series, with the decision traced in the Meko conversation,
 - **Tested:** same probe, same datapack, 3 more queries.
 - **When:** 2026-12-05T11:37:17.311Z (UTC; init 1220 ms).
 - **Result:** T27's wording (F03, repeat of T04) → **high**, "Strong match: use these results to answer.", 4 results, the top 3 carrying T27's SYMPTOM line. T07 (F05 "RAM saturated", first occurrence) → **low**, 4 results. T15 (F05, repeat of T07) → **mid**, "Partial match: use these results, and tell the user what is missing.", 4 results. Over the 7 probes of both files: high only for the 2 true F03 repeats (T11, T27); mid for the free query and for T15, both from outside F03; low for T01, T10 and T07. Latency: `knowledgebase_search` 553-1028 ms, `context_search` 1393-1606 ms.
-- **Limits:** as above. The two mids are queries this datapack cannot answer; the files show the score Meko gives them, not what the proxy or an agent does with it.
+- **Limits:** as above. The two mids are T15 (F05, a family not in this F03 datapack) and the free query (marked "?" in the file: its family is uncertain); the files show the score Meko gives them, not what the proxy or an agent does with it.
 
 ## c157-proxy-gate.txt
 
